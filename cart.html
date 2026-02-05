@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart | Puja Watch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER (same as other pages) -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="imagelab/logo.jpeg" alt="Logo">
+        </div>
+
+        <div class="menu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+
+                <li class="drop">
+                    <a href="#">Products</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="mens.html">Men's Collection </a></li>
+                        <li><a href="products.html">Women's Collection </a></li>
+                        <li><a href="kids.html">Kid's Collection </a></li>
+                    </ul>
+                </li>
+
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="account.html">Account</a></li>
+
+                <li class="cart">
+                    <a href="cart.html"><img src="imagelab/cart.png"> </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="menu-icon">
+            <img src="imagelab/menu.png">
+        </div>
+    </nav>
+</header>
+
+<div class="small-container">
+    <h2 class="title">Your Cart</h2>
+    <table id="cartTable">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- JS will fill rows here -->
+        </tbody>
+    </table>
+    <h3 id="grandTotal">Grand Total: Rs. 0</h3>
+</div>
+
+<!-- FOOTER (same as other pages) -->
+<footer>
+    <div class="footer">
+        <div class="container">
+            <div class="row">
+            <div class="footer-col1">
+                <img src="imagelab/logo.jpeg">
+            </div>
+            <div class="footer-col2">
+                <h3>Contact us</h3>
+                <ul>
+                    <li>Facebook</li>
+                    <li>Instagram</li>
+                    <li>Phone</li>
+                </ul>
+            </div>
+            <div class="footer-col3">
+                <h3>About Us</h3>
+                <p>
+                    Our purpose is to provide high-quality watches with reliable service,
+                    ensuring customer satisfaction through affordability,
+                    authenticity and trust.
+                </p><br><br>
+                <p>Nayabazar, Kirtipur</p>
+            </div>
+        </div>
+        <hr>
+        <p class="brandName">Puja Watch Center - Since 1990 </p>
+        </div>
+        
+     </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    // LOAD CART
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const tbody = document.querySelector("#cartTable tbody");
+    const grandTotalEl = document.getElementById("grandTotal");
+
+    function updateCart() {
+        tbody.innerHTML = "";
+        let grandTotal = 0;
+
+        cart.forEach((item, index) => {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${item.name}</td>
+                <td>Rs. ${item.price}</td>
+                <td>
+                    <button class="dec" data-index="${index}">-</button>
+                    ${item.qty}
+                    <button class="inc" data-index="${index}">+</button>
+                </td>
+                <td>Rs. ${item.price * item.qty}</td>
+                <td><button class="remove" data-index="${index}">X</button></td>
+            `;
+
+            tbody.appendChild(row);
+            grandTotal += item.price * item.qty;
+        });
+
+        grandTotalEl.innerText = "Grand Total: Rs. " + grandTotal;
+
+        // Buttons
+        document.querySelectorAll(".inc").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const i = btn.dataset.index;
+                cart[i].qty += 1;
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCart();
+            });
+        });
+
+        document.querySelectorAll(".dec").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const i = btn.dataset.index;
+                if (cart[i].qty > 1) cart[i].qty -= 1;
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCart();
+            });
+        });
+
+        document.querySelectorAll(".remove").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const i = btn.dataset.index;
+                cart.splice(i, 1);
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCart();
+            });
+        });
+    }
+
+    updateCart();
+</script>
+</body>
+</html>

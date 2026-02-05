@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Puja Watch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR (reuse same navbar code) -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="imagelab/logo.jpeg" alt="Logo">
+        </div>
+
+        <div class="menu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+
+                <li class="drop">
+                    <a href="#">Products</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="mens.html">Men's Collection </a></li>
+                        <li><a href="products.html">Women's Collection </a></li>
+                        <li><a href="kids.html">Kid's Collection </a></li>
+                    </ul>
+                </li>
+
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="account.html">Account</a></li>
+
+                <li class="cart">
+                    <a href="cart.html"><img src="imagelab/cart.png"> </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="menu-icon">
+            <img src="imagelab/menu.png">
+        </div>
+    </nav>
+</header>
+
+<!-- PRODUCTS SECTION -->
+<div class="small-container">
+    <h2 class="title">Men's Collection</h2>
+
+    <div class="sort-box">
+        <label for="sort">Sort by price:</label>
+        <select id="sort">
+            <option value="default">Default</option>
+            <option value="low-high">Low to High</option>
+            <option value="high-low">High to low</option>
+        </select>
+    </div>
+    
+    <div class="products-row">
+
+        <div class="product-card">
+            <img src="imagelab/watch.jpg">
+            <h4>Fastrack Watch</h4>
+            <p>Rs. 1080</p>
+            <button class="btn buy-now" data-id="1">Buy Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="imagelab/Timewear.jpg">
+            <h4>Timewear Watch</h4>
+            <p>Rs. 1100</p>
+            <button class="btn buy-now" data-id="2">Buy Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="imagelab/Tissot.webp">
+            <h4>Tissot Classic</h4>
+            <p>Rs. 1680</p>
+            <button class="btn buy-now" data-id="3">Buy Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="imagelab/balmain.jpg">
+            <h4>Balmain Mens Watch</h4>
+            <p>Rs. 4050</p>
+            <button class="btn buy-now" data-id="4">Buy Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="imagelab/SylviMen.webp">
+            <h4>Sylvi Men's Watch</h4>
+            <p>Rs. 4900</p>
+            <button class="btn buy-now" data-id="5">Buy Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="imagelab/hilfiger.webp">
+            <h4>Luxury Hilfiger Mens Watch</h4>
+            <p>Rs. 4800</p>
+            <button class="btn buy-now" data-id="6">Buy Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="imagelab/zenith.jpg">
+            <h4>Zenith Mens Watch</h4>
+            <p>Rs. 3900</p>
+            <button class="btn buy-now" data-id="7">Buy Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="imagelab/frenchConn.avif">
+            <h4>French Connection Mens Watch</h4>
+            <p>Rs. 3500</p>
+            <button class="btn buy-now" data-id="8">Buy Now</button>
+        </div>
+
+    </div>
+    <div class="pagination">
+    <!-- buttons will be created by JS -->
+</div>
+
+</div>
+
+    <!-- footer -->
+     <div class="footer">
+        <div class="container">
+            <div class="row">
+            <div class="footer-col1">
+                <img src="imagelab/logo.jpeg">
+            </div>
+            <div class="footer-col2">
+                <h3>Contact us</h3>
+                <ul>
+                    <li>Facebook</li>
+                    <li>Instagram</li>
+                    <li>Phone</li>
+                </ul>
+            </div>
+            <div class="footer-col3">
+                <h3>About Us</h3>
+                <p>
+                    Our purpose is to provide high-quality watches with reliable service,
+                    ensuring customer satisfaction through affordability,
+                    authenticity and trust.
+                </p><br><br>
+                <p>Nayabazar, Kirtipur</p>
+            </div>
+        </div>
+        <hr>
+        <p class="brandName">Puja Watch Center - Since 1990 </p>
+        </div>
+        
+     </div>
+
+<script src="script.js"></script>
+</body>
+</html>

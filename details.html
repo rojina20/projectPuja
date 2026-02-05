@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail | Puja Watch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="imagelab/logo.jpeg" alt="Logo">
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="drop">
+                    <a href="#">Products</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="mens.html">Men's Collection</a></li>
+                        <li><a href="products.html">Women's Collection</a></li>
+                        <li><a href="kids.html">Kid's Collection</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="account.html">Account</a></li>
+                <li class="cart">
+                    <a href="cart.html"><img src="imagelab/cart.png"></a>
+                </li>
+            </ul>
+        </div>
+        <div class="menu-icon">
+            <img src="imagelab/menu.png">
+        </div>
+    </nav>
+</header>
+
+<!-- PRODUCT DETAIL -->
+<div class="small-container">
+    <div class="detail-card">
+        <div class="img-box">
+            <img id="productImg" src="" alt="Product Image">
+        </div>
+        <div class="info-box">
+            <h2 id="productName">Product Name</h2>
+            <h3 id="productPrice">Rs. 0</h3>
+            <p id="productDesc">Product Description</p>
+
+            <div class="quantity-box">
+                <button id="decrease">-</button>
+                <input type="text" id="qty" value="1" readonly>
+                <button id="increase">+</button>
+            </div>
+
+            <button id="addToCartBtn" class="btn">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="footer-col1">
+                <img src="imagelab/logo.jpeg">
+            </div>
+            <div class="footer-col2">
+                <h3>Contact us</h3>
+                <ul>
+                    <li>Facebook</li>
+                    <li>Instagram</li>
+                    <li>Phone</li>
+                </ul>
+            </div>
+            <div class="footer-col3">
+                <h3>About Us</h3>
+                <p>
+                    Our purpose is to provide high-quality watches with reliable service,
+                    ensuring customer satisfaction through affordability,
+                    authenticity and trust.
+                </p><br><br>
+                <p>Nayabazar, Kirtipur</p>
+            </div>
+        </div>
+        <hr>
+        <p class="brandName">Puja Watch Center - Since 1990 </p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
